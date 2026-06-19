@@ -48,7 +48,7 @@ return function(options)
         local item_string = string.format("%-16s", term.green .. tostring(bufnum) .. term.reset) ..
                             string.format("%-14s", term.yellow .. tostring(modified) .. ' ' .. term.reset) ..
                             string.format("%-14s", term.brightred .. tostring(ro) .. ' ' .. term.reset) ..
-                            term.blue .. filepath .. term.reset
+                            filepath .. term.reset
         table.insert(items, item_string)
       end
     end
