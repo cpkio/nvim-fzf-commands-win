@@ -30,15 +30,6 @@ return function(options)
 
     for line in reglist:gmatch('([^\n]*)\n?') do
       local bufnum, status, active, ro, modified, filepath, linenum = string.match(line, '^%s*(%d+)%s+(%p?)(%w)(%=?)%s*(%+?)%s*"([^"]+)"%s*line%s*(%d+)')
-      print(
-        "bufnum `"   ,  bufnum   ,'`',
-        "status `"   ,  status   ,'`',
-        "active `"   ,  active   ,'`',
-        "ro `"       ,  ro       ,'`',
-        "modified `" ,  modified ,'`',
-        "filepath `" ,  filepath ,'`',
-        "linenum `"  ,  linenum  ,'`'
-      )
       if bufnum then
         if filepath == "" then
           filepath = "[No name]"

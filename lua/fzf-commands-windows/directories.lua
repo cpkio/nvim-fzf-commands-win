@@ -32,7 +32,6 @@ return function(opts)
       vimcmd = "tcd"
     end
 
-    print(base_path .. choice[2])
     vim.cmd(vimcmd .. " " .. fn.fnameescape(base_path .. path_sep .. choice[2]))
 
   end)()
