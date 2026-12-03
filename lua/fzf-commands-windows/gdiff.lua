@@ -52,7 +52,7 @@ return function(opts)
     '--line-numbers-plus-style=yellow                 ' ..
     '--hunk-label="    ◀ CURRENT STATE | COMMIT STATE ▶    " ' ..
     '--hunk-header-decoration-style=ul                ' ..
-    '--width=%FZF_PREVIEW_COLUMNS%'
+    '--width=$FZF_PREVIEW_COLUMNS'
     local fzfcommand = term.fzf_colors .. ' --ansi --prompt="GDiff> " --delimiter="' .. utils.delim .. '" --preview-window=up:border-none --preview=' .. fn.shellescape(fzfpreview)
     local choices = opts.fzf(gitsrc, fzfcommand)
     if not choices then return end
