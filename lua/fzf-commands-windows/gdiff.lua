@@ -50,6 +50,7 @@ return function(opts)
     '--line-numbers-minus-style=brightred             ' ..
     '--line-numbers-zero-style=white                  ' ..
     '--line-numbers-plus-style=yellow                 ' ..
+    '--hunk-label="    ◀ CURRENT STATE | COMMIT STATE ▶    " ' ..
     '--hunk-header-decoration-style=ul                ' ..
     '--width=%FZF_PREVIEW_COLUMNS%'
     local fzfcommand = term.fzf_colors .. ' --ansi --prompt="GDiff> " --delimiter="' .. utils.delim .. '" --preview-window=up:border-none --preview=' .. fn.shellescape(fzfpreview)
