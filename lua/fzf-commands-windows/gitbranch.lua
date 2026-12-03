@@ -12,7 +12,8 @@ return function(opts)
   end
 
   -- local preview = 'git --git-dir=./{1}/.git --work-tree=./{1} show-branch'
-  local preview = 'git --git-dir=' .. vim.g.antora_docs_root .. '/{1}/.git --work-tree=' .. vim.g.antora_docs_root .. '/{1} branch --color=always --no-column' .. '&& echo:' ..
+  local preview = 'git --git-dir=' .. vim.g.antora_docs_root .. '/{1}/.git --work-tree=' .. vim.g.antora_docs_root .. '/{1} branch --color=always --no-column' ..
+                  '&& git --git-dir=' .. vim.g.antora_docs_root .. '/{1}/.git --work-tree=' .. vim.g.antora_docs_root .. '/{1} branch --remote --color=always --no-column' ..
                   '&& git --git-dir=' .. vim.g.antora_docs_root .. '/{1}/.git --work-tree=' .. vim.g.antora_docs_root .. '/{1} log --color=always --oneline --all --abbrev-commit --graph --decorate' ..
                   '&& git --git-dir=' .. vim.g.antora_docs_root .. '/{1}/.git --work-tree=' .. vim.g.antora_docs_root .. '/{1} status'
 
