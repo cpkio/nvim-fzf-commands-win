@@ -66,7 +66,7 @@ vim.api.nvim_create_user_command('Files',
     require("fzf-commands-windows").files({
       fzf = fzfcmd }, opts.args)
   end,
-  {}
+  { nargs = 1 }
 )
 vim.api.nvim_create_user_command('FilesHidden',
   function(opts)

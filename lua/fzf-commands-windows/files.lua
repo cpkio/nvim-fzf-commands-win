@@ -2,13 +2,18 @@ local utils = require "fzf-commands-windows.utils"
 local term = require "fzf-commands-windows.term"
 local fn, api = utils.helpers()
 
-return function(opts)
+return function(opts, args)
 
   opts = utils.normalize_opts(opts)
 
   local extra = ''
   if opts.extra then
     extra = fn.join(opts.extra, ' ')
+  end
+
+  local args_prefix = ''
+  if args and args ~= '' then
+    args_prefix = args .. ' '
   end
 
   local command
@@ -49,7 +54,7 @@ return function(opts)
     end
 
     for i=2, #choices do
-      vim.cmd(vimcmd .. " " .. fn.fnameescape(choices[i]))
+      vim.cmd(vimcmd .. " " .. args_prefix .. fn.fnameescape(choices[i]))
     end
 
   end)()
